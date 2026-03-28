@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
+import AuthModal from "./components/AuthModal";
 import CategoryFilter from "./components/CategoryFilter";
 import HeroBanner from "./components/HeroBanner";
 import MovieCard from "./components/MovieCard";
@@ -16,6 +17,8 @@ export default function App() {
   const [trailerMovie, setTrailerMovie] = useState<MovieData | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [showSplash, setShowSplash] = useState(true);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [currentUser, setCurrentUser] = useState<{ name: string } | null>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setShowSplash(false), 2800);
@@ -31,6 +34,12 @@ export default function App() {
     return () => window.removeEventListener("nikflix-search", handler);
   }, []);
 
+  useEffect(() => {
+    const openAuth = () => setShowAuthModal(true);
+    window.addEventListener("nikflix-open-auth", openAuth);
+    return () => window.removeEventListener("nikflix-open-auth", openAuth);
+  }, []);
+
   const filteredMovies = useMemo(() => {
     if (activeCategory === "All") return FALLBACK_MOVIES;
     return FALLBACK_MOVIES.filter((m) => m.category === activeCategory);
@@ -44,6 +53,10 @@ export default function App() {
 
   const indianMovies = useMemo(
     () => FALLBACK_MOVIES.filter((m) => m.category === "Indian"),
+    [],
+  );
+  const indianScienceMovies = useMemo(
+    () => FALLBACK_MOVIES.filter((m) => m.category === "Indian Science"),
     [],
   );
   const marvelMovies = useMemo(
@@ -102,7 +115,11 @@ export default function App() {
         }}
       >
         <StarfieldBackground />
-        <Navbar />
+        <Navbar
+          currentUser={currentUser}
+          onSignOut={() => setCurrentUser(null)}
+          onSignIn={() => setShowAuthModal(true)}
+        />
         <HeroBanner movie={FEATURED_MOVIE} onPlayTrailer={setTrailerMovie} />
 
         <motion.div
@@ -173,6 +190,18 @@ export default function App() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.38 }}
+              >
+                <MovieRow
+                  title="\uD83E\uDDEA Indian Science & Innovation"
+                  movies={indianScienceMovies}
+                  onPlayTrailer={setTrailerMovie}
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
               >
                 <MovieRow
                   title="\uD83C\uDF93 Silver Oak University \u2013 Ahmedabad"
@@ -339,6 +368,15 @@ export default function App() {
             title={trailerMovie.title}
           />
         )}
+
+        <AuthModal
+          isOpen={showAuthModal}
+          onClose={() => setShowAuthModal(false)}
+          onSuccess={(user) => {
+            setCurrentUser(user);
+            setShowAuthModal(false);
+          }}
+        />
 
         <Toaster />
       </div>

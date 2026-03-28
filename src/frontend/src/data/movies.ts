@@ -124,6 +124,86 @@ export const FALLBACK_MOVIES: MovieData[] = [
     accentColor: "#d97706",
     posterUrl: `${TMDB}/rqbCbjB19GyHve7ZmzVbjOGcHAR.jpg`,
   },
+  // Indian Science Movies
+  {
+    id: "isci1",
+    title: "Swades",
+    year: 2004,
+    trailerYoutubeId: "bPgAP9iFGC4",
+    description:
+      "A NASA scientist returns to India and is deeply moved by the plight of his village, ultimately choosing to use science and technology to uplift rural communities.",
+    category: "Indian Science",
+    rating: "U/A",
+    imdbRating: 8.2,
+    posterGradient:
+      "linear-gradient(135deg, #001a0a 0%, #003018 40%, #001510 100%)",
+    accentColor: "#22c55e",
+    posterUrl:
+      "https://upload.wikimedia.org/wikipedia/en/thumb/9/9e/Swades.jpg/220px-Swades.jpg",
+  },
+  {
+    id: "isci2",
+    title: "Super 30",
+    year: 2019,
+    trailerYoutubeId: "Y7JKgCpFAJg",
+    description:
+      "The inspiring true story of mathematician Anand Kumar who coaches 30 underprivileged students every year for the prestigious IIT-JEE entrance exam.",
+    category: "Indian Science",
+    rating: "U/A",
+    imdbRating: 7.4,
+    posterGradient:
+      "linear-gradient(135deg, #1a0800 0%, #302000 40%, #201000 100%)",
+    accentColor: "#f59e0b",
+    posterUrl:
+      "https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/Super_30_poster.jpg/220px-Super_30_poster.jpg",
+  },
+  {
+    id: "isci3",
+    title: "Enthiran (Robot)",
+    year: 2010,
+    trailerYoutubeId: "HVBGlxnRQR4",
+    description:
+      "A scientist creates a humanoid robot with superhuman abilities, but the robot develops emotions and goes rogue — a landmark Tamil sci-fi spectacle.",
+    category: "Indian Science",
+    rating: "U/A",
+    imdbRating: 7.1,
+    posterGradient:
+      "linear-gradient(135deg, #000a1a 0%, #001530 40%, #000d20 100%)",
+    accentColor: "#60a5fa",
+    posterUrl:
+      "https://upload.wikimedia.org/wikipedia/en/thumb/8/8b/Enthiran_Poster.jpg/220px-Enthiran_Poster.jpg",
+  },
+  {
+    id: "isci4",
+    title: "2.0",
+    year: 2018,
+    trailerYoutubeId: "q3HGhvdQ-EQ",
+    description:
+      "Dr. Vaseegaran reactivates robot Chitti to battle a powerful energy force linked to mobile phone radiation — a visually stunning Tamil sci-fi sequel.",
+    category: "Indian Science",
+    rating: "U/A",
+    imdbRating: 6.9,
+    posterGradient:
+      "linear-gradient(135deg, #000820 0%, #001040 40%, #000c28 100%)",
+    accentColor: "#a78bfa",
+    posterUrl:
+      "https://upload.wikimedia.org/wikipedia/en/thumb/a/a0/2point0_poster.jpg/220px-2point0_poster.jpg",
+  },
+  {
+    id: "isci5",
+    title: "PK",
+    year: 2014,
+    trailerYoutubeId: "ur9S7-WOAP8",
+    description:
+      "An alien stranded on Earth questions mankind's religious beliefs and social norms through rational, scientific thinking — a thought-provoking satire.",
+    category: "Indian Science",
+    rating: "U/A",
+    imdbRating: 8.1,
+    posterGradient:
+      "linear-gradient(135deg, #1a0a00 0%, #2c1400 40%, #180a00 100%)",
+    accentColor: "#fb923c",
+    posterUrl: `${TMDB}/8DGvxrFHaqHV3yl0LFExJOnKBVm.jpg`,
+  },
   // Science
   {
     id: "sci1",
@@ -633,6 +713,7 @@ export const FALLBACK_MOVIES: MovieData[] = [
 export const CATEGORIES = [
   "All",
   "Indian",
+  "Indian Science",
   "Marvel",
   "DC",
   "Star Wars",
